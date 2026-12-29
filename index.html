@@ -126,18 +126,30 @@
       padding-right: max(20px, env(safe-area-inset-right, 0px));
     }
 
-    /* Fixed 3D Background Stage */
+    /* Fixed 3D Background Stage with Warm Blush-Pearl Studio Backdrop */
     #stage-wrap {
       position: fixed;
       inset: 0;
       z-index: 0;
       pointer-events: none;
       background:
-        radial-gradient(620px 520px at 78% 48%, rgba(212, 136, 6, 0.08), transparent 72%),
-        radial-gradient(560px 520px at 72% 52%, rgba(138, 28, 70, 0.07), transparent 68%),
-        #ffffff;
+        radial-gradient(660px 520px at 74% 46%, rgba(212, 136, 6, 0.16) 0%, rgba(212, 136, 6, 0.03) 48%, transparent 74%),
+        radial-gradient(560px 460px at 84% 78%, rgba(138, 28, 70, 0.13) 0%, transparent 68%),
+        radial-gradient(500px 420px at 14% 22%, rgba(217, 85, 127, 0.12) 0%, transparent 66%),
+        linear-gradient(180deg, #fff8fb 0%, #fbecf2 62%, #f4dce6 100%);
       transition: opacity 250ms var(--ease-out);
       will-change: opacity;
+    }
+
+    #stage-wrap::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image: radial-gradient(rgba(138, 28, 70, 0.10) 1px, transparent 1px);
+      background-size: 28px 28px;
+      -webkit-mask-image: radial-gradient(ellipse 84% 78% at 68% 48%, rgba(0, 0, 0, 0.72) 0%, transparent 78%);
+      mask-image: radial-gradient(ellipse 84% 78% at 68% 48%, rgba(0, 0, 0, 0.72) 0%, transparent 78%);
+      pointer-events: none;
     }
 
     #stage-wrap.faded {
@@ -399,22 +411,111 @@
     }
 
     .scene-hero {
+      position: relative;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
       min-height: 100dvh;
+      padding-bottom: 108px;
     }
 
     .scene-card {
+      position: relative;
+      overflow: hidden;
       width: 100%;
       max-width: 492px;
       padding: 26px 24px;
       border-radius: var(--radius-card);
-      background: rgba(255, 255, 255, 0.84);
-      -webkit-backdrop-filter: blur(22px) saturate(165%);
-      backdrop-filter: blur(22px) saturate(165%);
-      border: 1px solid rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.87);
+      -webkit-backdrop-filter: blur(22px) saturate(180%);
+      backdrop-filter: blur(22px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.94);
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.95),
-        0 0 0 1px rgba(237, 213, 223, 0.85),
+        inset 0 1px 0 rgba(255, 255, 255, 0.96),
+        0 0 0 1px rgba(237, 213, 223, 0.92),
         var(--shadow-card);
+    }
+
+    .scene-card::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--maroon) 0%, var(--turmeric) 100%);
+    }
+
+    .hero-dock {
+      display: none;
+    }
+
+    @media (min-width: 768px) {
+      .hero-dock {
+        position: absolute;
+        left: max(6vw, calc((100vw - 1180px) / 2 + 20px));
+        right: max(6vw, calc((100vw - 1180px) / 2 + 20px));
+        bottom: 24px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        background: rgba(255, 255, 255, 0.84);
+        -webkit-backdrop-filter: blur(18px) saturate(175%);
+        backdrop-filter: blur(18px) saturate(175%);
+        border: 1px solid rgba(237, 213, 223, 0.95);
+        border-radius: var(--radius-card);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.96), 0 14px 36px rgba(52, 13, 30, 0.08);
+        overflow: hidden;
+      }
+
+      .hero-dock-item {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: 13px 20px;
+        border-right: 1px solid var(--line);
+        color: var(--ink);
+        text-decoration: none;
+        background: transparent;
+        border-top: 0;
+        border-bottom: 0;
+        border-left: 0;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+        transition: background-color 160ms var(--ease-out);
+      }
+
+      .hero-dock-item:last-child {
+        border-right: 0;
+      }
+
+      .hero-dock-label {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      .hero-dock-val {
+        font-size: 14px;
+        font-weight: 700;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .hero-dock-item.is-action .hero-dock-val {
+        color: var(--maroon);
+      }
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .hero-dock-item:hover {
+        background: rgba(138, 28, 70, 0.05);
+      }
     }
 
     @media (prefers-reduced-transparency: reduce) {
@@ -430,6 +531,10 @@
         align-items: center;
         padding-left: max(6vw, calc((100vw - 1180px) / 2 + 20px));
         padding-right: 40px;
+      }
+      .scene.scene-hero {
+        align-items: flex-start;
+        justify-content: center;
       }
       .scene-card {
         padding: 38px 36px;
@@ -658,7 +763,7 @@
 
     @media (min-width: 860px) {
       .verify-grid {
-        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
 
@@ -1662,6 +1767,388 @@
       flex-shrink: 0;
     }
 
+    /* Hero Instant Search Bar */
+    .scene-hero .scene-card p {
+      margin-bottom: 16px;
+    }
+
+    @media (min-width: 860px) {
+      .scene-hero .scene-card {
+        padding: 32px 34px;
+      }
+    }
+
+    .hero-search {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 5px 5px 14px;
+      margin: 0 0 16px;
+      border-radius: var(--radius-pill);
+      background: #ffffff;
+      border: 1.5px solid var(--line);
+      box-shadow: 0 6px 18px -10px rgba(52, 13, 30, 0.16);
+      transition: border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+    }
+
+    .hero-search:focus-within {
+      border-color: var(--maroon);
+      box-shadow: 0 0 0 3px rgba(138, 28, 70, 0.15);
+    }
+
+    .hero-search-icon {
+      color: var(--maroon);
+      flex-shrink: 0;
+    }
+
+    .hero-search input {
+      flex: 1 1 auto;
+      min-width: 0;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font: 500 15px/1.2 var(--body);
+      padding: 8px 4px;
+      outline: none;
+    }
+
+    .hero-search input:focus-visible {
+      outline: none;
+    }
+
+    .hero-search input::placeholder {
+      color: var(--placeholder);
+    }
+
+    .hero-search input::-webkit-search-cancel-button {
+      display: none;
+    }
+
+    .hero-search-btn {
+      flex-shrink: 0;
+      min-height: 38px;
+      padding: 0 18px;
+      border-radius: var(--radius-pill);
+      border: 0;
+      background: var(--maroon);
+      color: #ffffff;
+      font: 700 14px/1 var(--body);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 160ms var(--ease-out), transform 140ms var(--ease-out), box-shadow 160ms var(--ease-out);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .hero-search-btn:active {
+      transform: scale(0.97);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .hero-search-btn:hover {
+        background: var(--maroon-deep);
+        box-shadow: 0 6px 14px -6px rgba(107, 20, 54, 0.45);
+      }
+    }
+
+    /* Pharmacist-on-Duty Trust Card */
+    .pharmacist-card {
+      margin-top: 32px;
+      padding: 24px 22px;
+      border-radius: var(--radius-card);
+      background: linear-gradient(135deg, #6b1436 0%, #8a1c46 68%, #9d2352 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-top: 4px solid var(--turmeric);
+      box-shadow: 0 18px 44px -16px rgba(52, 13, 30, 0.34);
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (min-width: 780px) {
+      .pharmacist-card {
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 28px;
+        padding: 26px 32px;
+      }
+    }
+
+    .pharmacist-avatar {
+      width: 116px;
+      height: 116px;
+      border-radius: 18px;
+      background: #efeaea;
+      border: 2px solid rgba(249, 210, 124, 0.78);
+      box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 8px;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    .pharmacist-silhouette {
+      color: #544c4f;
+      filter: grayscale(100%);
+      flex-shrink: 0;
+    }
+
+    .pharmacist-avatar-label {
+      font: 700 10.5px/1.2 var(--body);
+      color: #3d3538;
+      letter-spacing: 0.01em;
+    }
+
+    .pharmacist-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      background: rgba(255, 255, 255, 0.13);
+      border: 1px solid rgba(249, 210, 124, 0.55);
+      color: #fde3a4;
+      font: 700 12px/1.1 var(--body);
+    }
+
+    .pharmacist-quote {
+      margin: 10px 0 16px;
+      font: 700 clamp(19px, 2.2vw, 23px)/1.28 var(--head);
+      color: #ffffff;
+      letter-spacing: -0.015em;
+      text-wrap: balance;
+    }
+
+    .pharmacist-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .pharmacist-meta {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+    }
+
+    .pharmacist-meta-item {
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.10);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+    }
+
+    .pharmacist-meta-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: #fde3a4;
+    }
+
+    .pharmacist-meta-val {
+      display: block;
+      font-size: 14.5px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-top: 2px;
+    }
+
+    .pharmacist-card + .verify-grid {
+      margin-top: 18px;
+    }
+
+    /* 3-Column How Ordering Works Strip */
+    .how-head {
+      max-width: 58ch;
+      margin-bottom: 28px;
+    }
+
+    .how-head h2 {
+      margin-bottom: 10px;
+    }
+
+    .how-head p {
+      margin-bottom: 0;
+      font-size: 16.5px;
+    }
+
+    .how-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 760px) {
+      .how-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 22px;
+      }
+    }
+
+    .how-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 24px 22px;
+      border-radius: var(--radius-card);
+      background: var(--tint);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 26px -16px rgba(52, 13, 30, 0.16);
+      transition: transform 180ms var(--ease-out), border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .how-card:hover {
+        transform: translateY(-2px);
+        border-color: rgba(138, 28, 70, 0.35);
+        box-shadow: 0 14px 32px -14px rgba(138, 28, 70, 0.18);
+      }
+    }
+
+    .how-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #ffffff;
+      color: var(--maroon);
+      border: 1px solid var(--line);
+      box-shadow: 0 4px 12px -6px rgba(52, 13, 30, 0.15);
+    }
+
+    .how-card.is-gold .how-icon {
+      background: var(--turmeric-bg);
+      color: var(--turmeric-ink);
+      border-color: var(--turmeric-border);
+    }
+
+    .how-card h3 {
+      font-size: 20px;
+      margin: 0;
+    }
+
+    .how-card p {
+      font-size: 15px;
+      line-height: 1.5;
+      margin: 0;
+      color: var(--muted);
+    }
+
+    /* Accessible Neighbourhood FAQ Accordion */
+    .faq-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    @media (min-width: 860px) {
+      .faq-layout {
+        grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
+        gap: 48px;
+      }
+    }
+
+    .faq-intro h2 {
+      margin-bottom: 12px;
+    }
+
+    .faq-intro p {
+      font-size: 16.5px;
+      max-width: 40ch;
+    }
+
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      border-radius: var(--radius-card);
+      background: #ffffff;
+      border: 1px solid var(--line);
+      box-shadow: 0 6px 20px -14px rgba(52, 13, 30, 0.14);
+      overflow: hidden;
+      transition: border-color 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
+    }
+
+    .faq-item[open] {
+      border-color: rgba(138, 28, 70, 0.35);
+      box-shadow: 0 12px 28px -14px rgba(138, 28, 70, 0.16);
+    }
+
+    .faq-q {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 18px 22px;
+      cursor: pointer;
+      font: 700 17px/1.32 var(--head);
+      color: var(--ink);
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out), transform 140ms var(--ease-out);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .faq-q::-webkit-details-marker {
+      display: none;
+    }
+
+    .faq-q:active {
+      transform: scale(0.99);
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .faq-q:hover {
+        background: var(--tint);
+        color: var(--maroon);
+      }
+    }
+
+    .faq-chevron {
+      width: 32px;
+      height: 32px;
+      border-radius: var(--radius-pill);
+      background: var(--tint);
+      border: 1px solid var(--line);
+      color: var(--maroon);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      transition: transform 220ms var(--ease-out), background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), color 180ms var(--ease-out);
+    }
+
+    .faq-item[open] .faq-chevron {
+      transform: rotate(180deg);
+      background: var(--maroon);
+      border-color: var(--maroon);
+      color: #ffffff;
+    }
+
+    .faq-a {
+      padding: 0 22px 20px;
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    .faq-a p {
+      margin: 0;
+      color: var(--muted);
+    }
+
     /* Reduced Motion */
     @media (prefers-reduced-motion: reduce) {
       html {
@@ -1750,10 +2237,37 @@
       <div class="scene-card">
         <h1>Kamla Nagar's pharmacy since ~1983</h1>
         <p>Everyday medicines, prescriptions and nutrition at Shop No. 2, Kamla Nagar Main Market, Agra.</p>
+        <form class="hero-search" id="hero-search-form" role="search" aria-label="Search store preview list">
+          <svg class="hero-search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/>
+            <path d="m20 20-3.5-3.5"/>
+          </svg>
+          <label class="sr-only" for="hero-find">Search medicine or supplement</label>
+          <input id="hero-find" type="search" placeholder="Search medicine or supplement..." autocomplete="off">
+          <button type="submit" class="hero-search-btn">Check</button>
+        </form>
         <div class="cta-row">
           <a class="btn primary" href="#ask">Order enquiry</a>
           <a class="btn" href="#stock">Check stock</a>
         </div>
+      </div>
+      <div class="hero-dock" aria-label="Store quick facts">
+        <a class="hero-dock-item" href="tel:+918218618368">
+          <span class="hero-dock-label">Call / WhatsApp</span>
+          <span class="hero-dock-val">+91 82186 18368</span>
+        </a>
+        <div class="hero-dock-item" style="cursor: default;">
+          <span class="hero-dock-label">Established</span>
+          <span class="hero-dock-val">About 1983 (40+ yrs)</span>
+        </div>
+        <div class="hero-dock-item" style="cursor: default;">
+          <span class="hero-dock-label">Location</span>
+          <span class="hero-dock-val">Kamla Nagar Main Market</span>
+        </div>
+        <button class="hero-dock-item is-action" type="button" id="open-standee-hero">
+          <span class="hero-dock-label">Counter card</span>
+          <span class="hero-dock-val">Preview QR standee</span>
+        </button>
       </div>
     </section>
 
@@ -1859,34 +2373,120 @@
           </div>
         </div>
 
-        <!-- 2x2 Verification Card Grid (4 cols wide desktop, 2x2 tablet) -->
-        <div class="verify-grid" aria-label="Store verification details">
+        <!-- Pharmacist-on-Duty Trust Card -->
+        <div class="pharmacist-card" role="region" aria-label="Pharmacist on duty verification">
+          <div class="pharmacist-avatar" aria-label="Pharmacist photo placeholder">
+            <svg class="pharmacist-silhouette" width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="4"/>
+              <path d="M5 20c0-3.8 3.1-6.5 7-6.5s7 2.7 7 6.5"/>
+              <path d="M12 15v3M10.5 16.5h3"/>
+            </svg>
+            <span class="pharmacist-avatar-label">Photo added on go-live</span>
+          </div>
+          <div class="pharmacist-body">
+            <span class="pharmacist-eyebrow">Pharmacist-on-Duty</span>
+            <p class="pharmacist-quote">A registered pharmacist checks every prescription medicine before dispensing.</p>
+            <div class="pharmacist-meta">
+              <div class="pharmacist-meta-item">
+                <span class="pharmacist-meta-label">Pharmacist-in-Charge</span>
+                <span class="pharmacist-meta-val">Pending verification</span>
+              </div>
+              <div class="pharmacist-meta-item">
+                <span class="pharmacist-meta-label">UPPC Reg. No.</span>
+                <span class="pharmacist-meta-val">Pending verification</span>
+              </div>
+              <div class="pharmacist-meta-item">
+                <span class="pharmacist-meta-label">Duty Hours</span>
+                <span class="pharmacist-meta-val">Call to confirm</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pharmacy Compliance & Verification Card Grid -->
+        <div class="verify-grid" aria-label="Store licence and verification details">
           <div class="verify-card">
-            <span class="verify-label">History</span>
-            <span class="verify-value tabular">Established ~1983</span>
-            <span class="badge verified">Kamla Nagar, Agra</span>
+            <span class="verify-label">Firm Name &amp; History</span>
+            <span class="verify-value tabular">Dilip Medical Store</span>
+            <span class="badge verified">Est. ~1983, Kamla Nagar</span>
           </div>
           <div class="verify-card">
-            <span class="verify-label">Drug Licence</span>
+            <span class="verify-label">Drug Licence (Form 20 / 21)</span>
             <span class="verify-value">Pending verification</span>
-            <span class="badge pending">Owner confirmation needed</span>
+            <span class="badge pending">No. &amp; validity added on go-live</span>
+          </div>
+          <div class="verify-card">
+            <span class="verify-label">GSTIN</span>
+            <span class="verify-value">Pending verification</span>
+            <span class="badge pending">15-digit registration</span>
           </div>
           <div class="verify-card">
             <span class="verify-label">Registered Pharmacist</span>
             <span class="verify-value">Pending verification</span>
+            <span class="badge pending">Name, UPPC reg. no. &amp; photo</span>
+          </div>
+          <div class="verify-card">
+            <span class="verify-label">Duty &amp; Opening Hours</span>
+            <span class="verify-value">Call to confirm</span>
             <span class="badge pending">Owner confirmation needed</span>
           </div>
           <div class="verify-card">
-            <span class="verify-label">Hours &amp; Delivery</span>
-            <span class="verify-value">Call to confirm</span>
-            <span class="badge pending">Area &amp; timing unconfirmed</span>
+            <span class="verify-label">Delivery &amp; Stock Stamp</span>
+            <span class="verify-value">Call to confirm area</span>
+            <span class="badge pending">Preview: 29 Dec 2026</span>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- 3-Column How Ordering Works Process Strip -->
+    <section class="band gutter" id="how">
+      <div class="container">
+        <div class="how-head">
+          <span class="section-eyebrow">Quick Enquiry Flow</span>
+          <h2>How ordering works</h2>
+          <p>Check what you need online, then confirm availability directly with the counter before making a trip.</p>
+        </div>
+
+        <div class="how-grid">
+          <article class="how-card">
+            <span class="how-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"/>
+                <path d="m20 20-3.5-3.5"/>
+              </svg>
+            </span>
+            <h3>Find your items</h3>
+            <p>Search medicines, vitamins, or protein supplements in the preview list.</p>
+          </article>
+
+          <article class="how-card is-gold">
+            <span class="how-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>
+                <rect x="8" y="2" width="8" height="4" rx="1"/>
+                <path d="m9 14 2 2 4-4"/>
+              </svg>
+            </span>
+            <h3>Pick Pickup or Delivery</h3>
+            <p>Prepare a quick WhatsApp note with your preferred option and Rx reminder.</p>
+          </article>
+
+          <article class="how-card">
+            <span class="how-icon" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+            </span>
+            <h3>Confirm before travelling</h3>
+            <p>We confirm stock and delivery coverage over WhatsApp or phone.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Interactive Stock & Nutrition Catalogue -->
-    <section class="band gutter" id="stock">
+    <section class="band tint gutter" id="stock">
       <div class="container">
         <div class="stock-head">
           <div>
@@ -2029,7 +2629,7 @@
     </section>
 
     <!-- Friendly Order Enquiry & Pickup/Delivery Builder -->
-    <section class="band tint gutter" id="ask">
+    <section class="band gutter" id="ask">
       <div class="container">
         <div class="two-col">
           <div>
@@ -2104,6 +2704,77 @@
               <textarea id="fallback-text" rows="4" readonly></textarea>
             </div>
           </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- Accessible Neighbourhood FAQ Accordion -->
+    <section class="band tint gutter" id="faq">
+      <div class="container">
+        <div class="faq-layout">
+          <div class="faq-intro">
+            <span class="section-eyebrow">Helpful Answers</span>
+            <h2>Frequently asked questions</h2>
+            <p>Common questions about prescriptions, nutrition supplements, delivery coverage and this preview list.</p>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item">
+              <summary class="faq-q">
+                <span>Do you stock protein and nutrition supplements?</span>
+                <span class="faq-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m6 9 6 6 6-6"/>
+                  </svg>
+                </span>
+              </summary>
+              <div class="faq-a">
+                <p>Yes, the preview catalogue includes protein powder, multivitamins, vitamin C, calcium with vitamin D3 and omega-3 capsules. Please call +91 82186 18368 or enquire on WhatsApp to confirm specific brands, pack sizes and current availability at the counter.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-q">
+                <span>Do I need to show a prescription for antibiotics or chronic medicines?</span>
+                <span class="faq-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m6 9 6 6 6-6"/>
+                  </svg>
+                </span>
+              </summary>
+              <div class="faq-a">
+                <p>Yes. Prescription medicines marked Rx, such as antibiotics and chronic-care tablets, require a valid doctor's prescription. A registered pharmacist checks every prescription medicine before dispensing. You can tick the prescription reminder checkbox in the enquiry form above before messaging.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-q">
+                <span>Does home delivery cover all of Agra?</span>
+                <span class="faq-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m6 9 6 6 6-6"/>
+                  </svg>
+                </span>
+              </summary>
+              <div class="faq-a">
+                <p>Delivery coverage and timings are confirmed directly by the store. Select the Delivery option in the WhatsApp enquiry builder, share your locality or landmark near Kamla Nagar or elsewhere in Agra, and confirm availability before relying on home delivery.</p>
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary class="faq-q">
+                <span>Are the displayed items live store stock?</span>
+                <span class="faq-chevron" aria-hidden="true">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m6 9 6 6 6-6"/>
+                  </svg>
+                </span>
+              </summary>
+              <div class="faq-a">
+                <p>No. The 12 items shown here are an illustrative preview list to demonstrate search, filtering and WhatsApp enquiry. Always confirm live stock, pricing and pack availability with Dilip Medical Store by phone or WhatsApp before travelling.</p>
+              </div>
+            </details>
+          </div>
         </div>
       </div>
     </section>
@@ -2429,7 +3100,7 @@
         R.shadowMap.type = T.PCFSoftShadowMap;
 
         var S = new T.Scene();
-        S.background = new T.Color(0xffffff);
+        R.setClearColor(0x000000, 0);
         var cam = new T.PerspectiveCamera(32, 1, 0.1, 100);
         S.add(new T.HemisphereLight(0xffffff, 0xc9d0de, 0.64));
         var sun = new T.DirectionalLight(0xffffff, 0.52);
@@ -2695,6 +3366,26 @@
         findInput.focus();
       });
 
+      /* Hero Instant Search Bar -> Live Filter #stock & Smooth Scroll */
+      var heroSearchForm = $('hero-search-form');
+      var heroFindInput = $('hero-find');
+      if (heroSearchForm && heroFindInput) {
+        heroFindInput.addEventListener('input', function () {
+          findInput.value = heroFindInput.value;
+          if (heroFindInput.value.trim()) {
+            setFilter('all');
+          } else {
+            applyStockFilters();
+          }
+        });
+        heroSearchForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          findInput.value = heroFindInput.value.trim();
+          setFilter('all');
+          $('stock').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      }
+
       /* Care Category Tiles -> Filter & Smooth Scroll */
       document.querySelectorAll('[data-jump-filter]').forEach(function (tile) {
         tile.addEventListener('click', function () {
@@ -2882,6 +3573,7 @@
         if (lastTrigger) lastTrigger.focus();
       });
 
+      $('open-standee-hero').addEventListener('click', function (e) { openStandee(e.currentTarget); });
       $('open-standee-about').addEventListener('click', function (e) { openStandee(e.currentTarget); });
       $('open-standee-contact').addEventListener('click', function (e) { openStandee(e.currentTarget); });
       $('close-standee').addEventListener('click', closeStandee);
